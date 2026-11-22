@@ -22,7 +22,7 @@ Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
 
 1. Abra `fonte/build.py` e edite o bloco **DADOS DA PROFISSIONAL**:
    - `DOMINIO`: o endereço final do site, por exemplo `https://www.ligiagervasio.com.br`. Enquanto estiver vazio, o link de compartilhamento não mostra a imagem de prévia no WhatsApp.
-   - `RUA`, `BAIRRO`, `CEP`: endereço do consultório. Enquanto `RUA` estiver vazia, o site diz que o endereço é informado no agendamento.
+   - `RUA`, `BAIRRO`, `CEP`: endereço do consultório. Enquanto `RUA` estiver vazia, o site diz que o endereço é informado no agendamento. Quando a rua for preenchida, aparece também o botão "Abrir no Google Maps".
    - `FOTO_CONSULTORIO`: nome do arquivo da foto do consultório, colocado em `fonte/fotos/`.
    - `FORMACAO`: um item por curso, com a instituição. Lista vazia esconde o bloco.
    - `DEPOIMENTOS`: até 3, reais e autorizados. Lista vazia esconde a seção.

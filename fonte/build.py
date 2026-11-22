@@ -89,7 +89,9 @@ def bloco_endereco():
         linhas = [RUA, ", ".join(x for x in [BAIRRO, CIDADE_UF] if x)]
         if CEP:
             linhas.append(f"CEP {CEP}")
-        return '<address class="endereco"><p>' + "<br>".join(esc(l) for l in linhas) + "</p></address>"
+        mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in [RUA, BAIRRO, CIDADE_UF, CEP] if x))
+        return ('<address class="endereco"><p>' + "<br>".join(esc(l) for l in linhas) + "</p></address>"
+                f'<a class="btn btn--linha btn--mapa" data-maps href="{esc(mapa)}" target="_blank" rel="noopener">{ICO_PIN}Abrir no Google Maps</a>')
     return (f"<p>Atendimento presencial em {esc(CIDADE_UF)}. "
             "O endereço completo é informado no agendamento pelo WhatsApp.</p>")
 
