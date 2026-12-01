@@ -32,13 +32,46 @@ RUA    = ""        # Ex.: "Rua Exemplo, 123, sala 4"
 BAIRRO = ""        # Ex.: "Centro"
 CEP    = ""        # Ex.: "13720-000"
 
-# Foto do consultório: coloque o arquivo em fonte/fotos/ e escreva o nome aqui.
-# Vazio = a seção Local mostra um bloco visual no lugar da foto.
-FOTO_CONSULTORIO = ""   # Ex.: "consultorio.jpg"
+# Fotos do consultório: coloque os arquivos em fonte/fotos/ e liste aqui, com uma
+# descrição curta de cada foto (aparece para leitores de tela e no visualizador).
+# A primeira foto fica em destaque. Lista vazia = bloco visual no lugar da galeria.
+FOTOS_CONSULTORIO = [
+    # ("consultorio-1.jpg", "Sala de atendimento com poltrona e luz natural"),
+]
 
-# Formação: um item por curso, com a instituição. Lista vazia = bloco escondido.
+# Formação e cursos (aparecem como etiquetas). Lista vazia = bloco escondido.
 FORMACAO = [
-    # "Formação em Hipnose Clínica, Nome da Instituição",
+    "Ciências Farmacêuticas",
+    "Hipnose Clínica",
+    "Hipnose Master",
+    "PNL",
+    "EFT (Tapping)",
+    "Aromaterapia",
+    "Florais de Bach",
+    "Auriculoterapia",
+    "Técnica Corazza para dor",
+    "Reprogramação Quântica Celular",
+    "Técnicas energéticas de René Mey",
+    "Cura Frequencial Evolutiva",
+    "Radiestesia",
+    "Método Equilíbrio",
+    "Nova Medicina Germânica",
+]
+
+# Relatos de casos atendidos, contados pela Lígia sem identificar ninguém.
+# Lista vazia = seção escondida.
+RELATOS = [
+    {"tema": "Pânico", "quem": "Mulher, 50 anos",
+     "texto": "Tinha pânico desde pequena e tomava medicação desde os 18, sem nunca ter ficado livre das crises. "
+              "Em 4 sessões, um caso fora da curva, encontramos a origem do pânico, ainda na fase intrauterina. "
+              "Tratamos, e ela ficou livre dele."},
+    {"tema": "TOC", "quem": "Homem, 64 anos",
+     "texto": "Convivia com o TOC desde os 14 anos, e o quadro tinha chegado a um nível que o impedia de levar uma vida normal. "
+              "Foram 14 sessões até ele ficar livre do TOC."},
+    {"tema": "Pânico e vícios", "quem": "Mulher, cerca de 35 anos",
+     "texto": "Chegou com pânico, fumava, bebia cerveja com frequência e tinha medo de engravidar. "
+              "Resolvemos o pânico em poucas sessões e depois trabalhamos os vícios e o medo. "
+              "Hoje ela está livre dos vícios e é mãe de gêmeos."},
 ]
 
 # Depoimentos reais e autorizados (até 3). Lista vazia = seção escondida.
@@ -47,8 +80,8 @@ DEPOIMENTOS = [
     # {"nome": "Maria S.", "tema": "Pânico", "texto": "Texto do depoimento.", "foto": ""},
 ]
 
-DESCRICAO = (f"{PROFISSAO} em {CIDADE}/{UF} e online. Hipnose clínica para ansiedade, "
-             "pânico, fobias e TOC. Agende sua consulta de avaliação pelo WhatsApp.")
+DESCRICAO = (f"{PROFISSAO} em {CIDADE}/{UF} e online. Hipnose clínica, PNL e EFT para pânico, "
+             "ansiedade, TOC, fobias, depressão e vícios. Agende sua consulta de avaliação pelo WhatsApp.")
 # =====================================================================
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -77,11 +110,38 @@ def wa(msg):
     return f"https://wa.me/{WHATSAPP}?text=" + urllib.parse.quote(msg)
 
 
+ICO_SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+ICO_FECHAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+ICO_AMPLIAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+
+
 def bloco_local():
-    if FOTO_CONSULTORIO:
-        return (f'<div class="local-visual rv"><img src="{foto_b64(FOTO_CONSULTORIO)}" '
-                f'alt="Consultório de {esc(NOME_SITE)} em {esc(CIDADE_UF)}" loading="lazy"></div>')
-    return f'<div class="local-visual rv">{ANEIS}<p>{esc(CIDADE)}, {UF}</p></div>'
+    """Devolve (galeria, bloco visual, classe da grade)."""
+    if FOTOS_CONSULTORIO:
+        n = len(FOTOS_CONSULTORIO)
+        itens = []
+        for k, (arq, legenda) in enumerate(FOTOS_CONSULTORIO):
+            itens.append(
+                f'<figure class="gal-item rv" style="--i:{k}"><button type="button" class="gal-abrir" data-idx="{k}" '
+                f'aria-label="Ampliar foto {k + 1} de {n}: {esc(legenda)}"><img src="{foto_b64(arq, 1400, 78)}" '
+                f'alt="{esc(legenda)}" loading="lazy"><span class="gal-lupa">{ICO_AMPLIAR}</span></button></figure>')
+        galeria = (f'<div class="galeria n{min(n, 5)}" data-galeria><div class="gal-trilho carrossel" data-carrossel="galeria">'
+                   + "".join(itens) +
+                   f'</div><div class="gal-rodape"><span class="gal-contador" aria-hidden="true">1 / {n}</span>'
+                   f'<div class="pontos" role="group" data-pontos="galeria" aria-label="Escolher foto do consultório"></div></div></div>')
+        return galeria, "", " sem-visual"
+    return "", f'<div class="local-visual rv" data-par>{ANEIS}<p>{esc(CIDADE)}, {UF}</p></div>', ""
+
+
+def bloco_visor():
+    if not FOTOS_CONSULTORIO:
+        return ""
+    return (f'<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos do consultório" hidden>'
+            f'<figure class="visor-foto"><img alt=""><figcaption class="visor-legenda"></figcaption></figure>'
+            f'<button type="button" class="visor-btn visor-fechar" aria-label="Fechar fotos">{ICO_FECHAR}</button>'
+            f'<button type="button" class="visor-btn visor-ant" aria-label="Foto anterior">{ICO_SETA}</button>'
+            f'<button type="button" class="visor-btn visor-prox" aria-label="Próxima foto">{ICO_SETA}</button>'
+            f'<p class="visor-cont" aria-live="polite"></p></div>')
 
 
 def bloco_endereco():
@@ -99,8 +159,24 @@ def bloco_endereco():
 def bloco_formacao():
     if not FORMACAO:
         return ""
-    itens = "".join(f"<li>{esc(f)}</li>" for f in FORMACAO)
-    return f'<div class="formacao rv"><h3>Formação</h3><ul>{itens}</ul></div>'
+    itens = "".join(f'<li style="--i:{k}">{esc(f)}</li>' for k, f in enumerate(FORMACAO))
+    return f'<div class="formacao rv"><h3>Formação e cursos</h3><ul class="tags">{itens}</ul></div>'
+
+
+def bloco_relatos():
+    if not RELATOS:
+        return ""
+    cartoes = "".join(
+        f'<article class="cartao relato rv" style="--i:{k}"><span class="tecnica">{esc(r["tema"])}</span>'
+        f'<p>{esc(r["texto"])}</p><footer>{esc(r["quem"])}</footer></article>'
+        for k, r in enumerate(RELATOS))
+    return ('<!-- 8. Relatos -->\n<section class="secao relatos" id="relatos" aria-labelledby="titulo-relatos" style="padding-top:0">'
+            '<div class="wrap"><div class="cabeca"><h2 class="dupla" id="titulo-relatos">Histórias que acompanhei de perto</h2>'
+            '<p class="intro rv">Alguns casos dos meus 4 anos de atendimento, contados sem identificar ninguém.</p></div>'
+            f'<div class="grade-3 carrossel" data-carrossel="relatos">{cartoes}</div>'
+            '<div class="pontos" role="group" data-pontos="relatos" aria-label="Escolher relato"></div>'
+            '<p class="relatos-nota rv">Cada pessoa responde de um jeito. Estes relatos não são promessa de resultado.</p>'
+            '</div></section>')
 
 
 def bloco_depoimentos():
@@ -154,7 +230,8 @@ def meta_url():
 
 def main():
     tpl = open(os.path.join(AQUI, "template.html"), encoding="utf-8").read()
-    og = (DOMINIO + "/og-image.jpg?v=1") if DOMINIO else "og-image.jpg?v=1"
+    galeria, visual, classe_local = bloco_local()
+    og = (DOMINIO + "/og-image.jpg?v=2") if DOMINIO else "og-image.jpg?v=2"
     trocas = {
         "{{NOME_SITE}}": esc(NOME_SITE),
         "{{NOME_COMPLETO}}": esc(NOME_COMPLETO),
@@ -173,7 +250,11 @@ def main():
         "{{JSONLD}}": jsonld(),
         "{{FOTO_HERO}}": foto_b64("hero.jpg"),
         "{{FOTO_SOBRE}}": foto_b64("quem-sou-eu.jpg", 800),
-        "{{LOCAL_VISUAL}}": bloco_local(),
+        "{{LOCAL_GALERIA}}": galeria,
+        "{{LOCAL_VISUAL}}": visual,
+        "{{LOCAL_CLASSE}}": classe_local,
+        "{{VISOR}}": bloco_visor(),
+        "{{RELATOS}}": bloco_relatos(),
         "{{ENDERECO_BLOCO}}": bloco_endereco(),
         "{{FORMACAO}}": bloco_formacao(),
         "{{DEPOIMENTOS}}": bloco_depoimentos(),

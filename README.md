@@ -23,8 +23,9 @@ Precisa de Python 3 com a biblioteca Pillow (`pip install pillow`).
 1. Abra `fonte/build.py` e edite o bloco **DADOS DA PROFISSIONAL**:
    - `DOMINIO`: o endereço final do site, por exemplo `https://www.ligiagervasio.com.br`. Enquanto estiver vazio, o link de compartilhamento não mostra a imagem de prévia no WhatsApp.
    - `RUA`, `BAIRRO`, `CEP`: endereço do consultório. Enquanto `RUA` estiver vazia, o site diz que o endereço é informado no agendamento. Quando a rua for preenchida, aparece também o botão "Abrir no Google Maps".
-   - `FOTO_CONSULTORIO`: nome do arquivo da foto do consultório, colocado em `fonte/fotos/`.
-   - `FORMACAO`: um item por curso, com a instituição. Lista vazia esconde o bloco.
+   - `FOTOS_CONSULTORIO`: lista de fotos do consultório (arquivo em `fonte/fotos/` e uma descrição curta). Com fotos, aparece uma galeria: mosaico no computador, carrossel no celular e visualizador em tela cheia. A primeira foto fica em destaque.
+   - `FORMACAO`: cursos que aparecem como etiquetas em Quem sou eu. Lista vazia esconde o bloco.
+   - `RELATOS`: casos contados pela Lígia, sem identificar ninguém. Lista vazia esconde a seção.
    - `DEPOIMENTOS`: até 3, reais e autorizados. Lista vazia esconde a seção.
    - `WHATSAPP` e `INSTAGRAM_URL`, se mudarem.
 2. Para trocar as fotos, substitua `fonte/fotos/hero.jpg` (quadrada) e `fonte/fotos/quem-sou-eu.jpg` (vertical, 4:5) mantendo os nomes.
@@ -42,5 +43,5 @@ Os textos das seções ficam em `fonte/template.html`. Edite lá e rode o `build
 ## Identidade visual
 
 - Fontes: Gloock (títulos) e Onest (texto), do Google Fonts.
-- Cores: lavanda #E7E9F1 (fundo), azul royal #0046D5, azul noite #10163A, lilás #B4B0E0, ardósia #3A4060.
-- Assinatura: títulos em duas camadas (uma cópia lilás deslocada que se junta ao texto) e círculos concêntricos finos.
+- Cores: névoa malva #F1ECEE (fundo), sálvia #4A6656 (botões e destaques), ameixa #2E2331 (títulos e painéis), dourado #C9A46A (anéis e acentos), malva #B9A4B6 (camada dos títulos), texto #463B47.
+- Assinatura: títulos em duas camadas (uma cópia deslocada que se junta ao texto) e anéis concêntricos dourados.

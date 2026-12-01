@@ -12,7 +12,7 @@ RAIZ = os.path.dirname(AQUI)
 
 NOME = "Lígia Gervásio"
 PROFISSAO = "Hipnoterapeuta Clínica"
-FRASE = ["Hipnose clínica para", "ansiedade, pânico,", "fobias e TOC"]
+FRASE = ["Hipnose clínica para", "pânico, ansiedade", "e TOC"]
 CIDADE = "São José do Rio Pardo/SP e online"
 SELO = "Agende pelo WhatsApp"
 
@@ -20,11 +20,11 @@ FONTE_TITULO = os.environ.get("FONTE_TITULO", os.path.expanduser("~/.fonts/Glooc
 FONTE_TEXTO = os.environ.get("FONTE_TEXTO", "/usr/share/fonts/opentype/inter/Inter-Medium.otf")
 FONTE_TEXTO_B = os.environ.get("FONTE_TEXTO_B", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf")
 
-BG = (231, 233, 241)
-AZUL = (0, 70, 213)
-NOITE = (16, 22, 58)
-LILAS = (180, 176, 224)
-TEXTO = (58, 64, 96)
+BG = (241, 236, 238)
+AZUL = (74, 102, 86)       # sálvia
+NOITE = (46, 35, 49)       # ameixa
+LILAS = (201, 164, 106)    # dourado
+TEXTO = (70, 59, 71)
 
 
 def fonte(caminho, tam):
@@ -51,10 +51,10 @@ def og():
     im = Image.new("RGB", (W * S, H * S), BG)
     d = ImageDraw.Draw(im)
     cx, cy = W * S // 2, 315 * S
-    aneis(d, cx, cy, [r * S for r in (190, 240, 295, 355, 420)], (178, 190, 230), 2)
+    aneis(d, cx, cy, [r * S for r in (190, 240, 295, 355, 420)], (214, 192, 158), 2)
     diam = 300 * S
     foto, mask = foto_circular(diam)
-    d.ellipse((cx - diam // 2 - 14 * S, cy - diam // 2 - 14 * S, cx + diam // 2 + 14 * S, cy + diam // 2 + 14 * S), fill=BG, outline=(200, 204, 222), width=2)
+    d.ellipse((cx - diam // 2 - 14 * S, cy - diam // 2 - 14 * S, cx + diam // 2 + 14 * S, cy + diam // 2 + 14 * S), fill=BG, outline=(214, 192, 158), width=2)
     im.paste(foto, (cx - diam // 2, cy - diam // 2), mask)
 
     # esquerda: nome com camada "fantasma"
@@ -63,7 +63,7 @@ def og():
     ghost = Image.new("RGBA", im.size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(ghost)
     for i, linha in enumerate(NOME.split(" ")):
-        gd.text((x0 + 7 * S, y0 - 5 * S + i * 70 * S), linha, font=fn, fill=LILAS + (160,))
+        gd.text((x0 + 7 * S, y0 - 5 * S + i * 70 * S), linha, font=fn, fill=LILAS + (110,))
     ghost = ghost.filter(ImageFilter.GaussianBlur(2 * S))
     im.paste(ghost, (0, 0), ghost)
     d = ImageDraw.Draw(im)
