@@ -43,5 +43,5 @@ Os textos das seções ficam em `fonte/template.html`. Edite lá e rode o `build
 ## Identidade visual
 
 - Fontes: Gloock (títulos) e Onest (texto), do Google Fonts.
-- Cores: névoa malva #F1ECEE (fundo), sálvia #4A6656 (botões e destaques), ameixa #2E2331 (títulos e painéis), dourado #C9A46A (anéis e acentos), malva #B9A4B6 (camada dos títulos), texto #463B47.
+- Cores (tiradas da fachada verde, das paredes azuis e da madeira do consultório): névoa #EEF0ED (fundo), sálvia #4A6656 (botões e destaques), ardósia #22303C (títulos e painéis), dourado #C9A46A (anéis e acentos), névoa azul #A9B9C6 (camada dos títulos), texto #3A4046.
 - Assinatura: títulos em duas camadas (uma cópia deslocada que se junta ao texto) e anéis concêntricos dourados.

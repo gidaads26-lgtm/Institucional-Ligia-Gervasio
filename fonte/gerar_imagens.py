@@ -20,11 +20,11 @@ FONTE_TITULO = os.environ.get("FONTE_TITULO", os.path.expanduser("~/.fonts/Glooc
 FONTE_TEXTO = os.environ.get("FONTE_TEXTO", "/usr/share/fonts/opentype/inter/Inter-Medium.otf")
 FONTE_TEXTO_B = os.environ.get("FONTE_TEXTO_B", "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf")
 
-BG = (241, 236, 238)
+BG = (238, 240, 237)
 AZUL = (74, 102, 86)       # sálvia
-NOITE = (46, 35, 49)       # ameixa
+NOITE = (34, 48, 60)       # ardósia
 LILAS = (201, 164, 106)    # dourado
-TEXTO = (70, 59, 71)
+TEXTO = (58, 64, 70)
 
 
 def fonte(caminho, tam):

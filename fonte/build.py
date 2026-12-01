@@ -36,8 +36,16 @@ CEP    = ""        # Ex.: "13720-000"
 # descrição curta de cada foto (aparece para leitores de tela e no visualizador).
 # A primeira foto fica em destaque. Lista vazia = bloco visual no lugar da galeria.
 FOTOS_CONSULTORIO = [
-    # ("consultorio-1.jpg", "Sala de atendimento com poltrona e luz natural"),
+    ("consultorio-sala.jpg", "Sala de atendimento com poltrona, mandala na parede azul e cortina clara"),
+    ("consultorio-poltrona.jpg", "Poltrona de madeira diante de dois quadros com pássaros na parede azul"),
+    ("consultorio-pedra.jpg", "Sala com parede de pedra, estantes, tapete azul e mesa de centro"),
+    ("consultorio-recepcao.jpg", "Duas cadeiras de madeira, planta e estantes com livros"),
+    ("consultorio-mesa.jpg", "Sala de atendimento com mesa, cadeira e poltrona junto à janela"),
 ]
+
+# Nome do espaço onde fica o consultório e foto da fachada (aparece no cartão "No consultório").
+ESPACO = "Um Caminho Espaço Terapêutico"
+FOTO_FACHADA = ("fachada.jpg", "Fachada do Um Caminho Espaço Terapêutico, com muro de tijolos e casa verde")
 
 # Formação e cursos (aparecem como etiquetas). Lista vazia = bloco escondido.
 FORMACAO = [
@@ -123,7 +131,7 @@ def bloco_local():
         for k, (arq, legenda) in enumerate(FOTOS_CONSULTORIO):
             itens.append(
                 f'<figure class="gal-item rv" style="--i:{k}"><button type="button" class="gal-abrir" data-idx="{k}" '
-                f'aria-label="Ampliar foto {k + 1} de {n}: {esc(legenda)}"><img src="{foto_b64(arq, 1400, 78)}" '
+                f'aria-label="Ampliar foto {k + 1} de {n}: {esc(legenda)}"><img src="{foto_b64(arq, 1100, 72)}" '
                 f'alt="{esc(legenda)}" loading="lazy"><span class="gal-lupa">{ICO_AMPLIAR}</span></button></figure>')
         galeria = (f'<div class="galeria n{min(n, 5)}" data-galeria><div class="gal-trilho carrossel" data-carrossel="galeria">'
                    + "".join(itens) +
@@ -144,6 +152,13 @@ def bloco_visor():
             f'<p class="visor-cont" aria-live="polite"></p></div>')
 
 
+def bloco_fachada():
+    if not FOTO_FACHADA:
+        return ""
+    arq, legenda = FOTO_FACHADA
+    return f'<figure class="fachada"><img src="{foto_b64(arq, 900, 72)}" alt="{esc(legenda)}" loading="lazy"></figure>'
+
+
 def bloco_endereco():
     if RUA:
         linhas = [RUA, ", ".join(x for x in [BAIRRO, CIDADE_UF] if x)]
@@ -152,15 +167,26 @@ def bloco_endereco():
         mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in [RUA, BAIRRO, CIDADE_UF, CEP] if x))
         return ('<address class="endereco"><p>' + "<br>".join(esc(l) for l in linhas) + "</p></address>"
                 f'<a class="btn btn--linha btn--mapa" data-maps href="{esc(mapa)}" target="_blank" rel="noopener">{ICO_PIN}Abrir no Google Maps</a>')
-    return (f"<p>Atendimento presencial em {esc(CIDADE_UF)}. "
+    onde = f"no {esc(ESPACO)}, em {esc(CIDADE_UF)}" if ESPACO else f"em {esc(CIDADE_UF)}"
+    return (f"<p>Atendimento presencial {onde}. "
             "O endereço completo é informado no agendamento pelo WhatsApp.</p>")
 
 
 def bloco_formacao():
     if not FORMACAO:
         return ""
-    itens = "".join(f'<li style="--i:{k}">{esc(f)}</li>' for k, f in enumerate(FORMACAO))
-    return f'<div class="formacao rv"><h3>Formação e cursos</h3><ul class="tags">{itens}</ul></div>'
+    metade = (len(FORMACAO) + 1) // 2
+    linhas = [FORMACAO[:metade], FORMACAO[metade:]]
+    def trilho(itens, classe, dur):
+        reais = "".join(f"<li>{esc(f)}</li>" for f in itens)
+        dup = "".join(f'<li class="dup">{esc(f)}</li>' for f in itens)
+        return f'<div class="mq-linha{classe}" style="--dur:{dur}s"><ul class="tags mq-trilho">{reais}{dup}</ul></div>'
+    lista = "".join(f"<li>{esc(f)}</li>" for f in FORMACAO)
+    return ('<div class="formacao rv"><h3>Formação e cursos</h3>'
+            f'<ul class="sr">{lista}</ul>'
+            '<div class="marquee" data-marquee aria-hidden="true">'
+            + trilho(linhas[0], "", 48) + trilho(linhas[1], " mq-reversa", 54) +
+            '</div></div>')
 
 
 def bloco_relatos():
@@ -175,7 +201,6 @@ def bloco_relatos():
             '<p class="intro rv">Alguns casos dos meus 4 anos de atendimento, contados sem identificar ninguém.</p></div>'
             f'<div class="grade-3 carrossel" data-carrossel="relatos">{cartoes}</div>'
             '<div class="pontos" role="group" data-pontos="relatos" aria-label="Escolher relato"></div>'
-            '<p class="relatos-nota rv">Cada pessoa responde de um jeito. Estes relatos não são promessa de resultado.</p>'
             '</div></section>')
 
 
@@ -231,7 +256,7 @@ def meta_url():
 def main():
     tpl = open(os.path.join(AQUI, "template.html"), encoding="utf-8").read()
     galeria, visual, classe_local = bloco_local()
-    og = (DOMINIO + "/og-image.jpg?v=2") if DOMINIO else "og-image.jpg?v=2"
+    og = (DOMINIO + "/og-image.jpg?v=3") if DOMINIO else "og-image.jpg?v=3"
     trocas = {
         "{{NOME_SITE}}": esc(NOME_SITE),
         "{{NOME_COMPLETO}}": esc(NOME_COMPLETO),
@@ -256,6 +281,7 @@ def main():
         "{{VISOR}}": bloco_visor(),
         "{{RELATOS}}": bloco_relatos(),
         "{{ENDERECO_BLOCO}}": bloco_endereco(),
+        "{{FACHADA}}": bloco_fachada(),
         "{{FORMACAO}}": bloco_formacao(),
         "{{DEPOIMENTOS}}": bloco_depoimentos(),
         "{{ICO_WA}}": ICO_WA,
