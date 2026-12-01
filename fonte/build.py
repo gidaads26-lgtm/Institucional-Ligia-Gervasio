@@ -36,16 +36,18 @@ CEP    = ""        # Ex.: "13720-000"
 # descrição curta de cada foto (aparece para leitores de tela e no visualizador).
 # A primeira foto fica em destaque. Lista vazia = bloco visual no lugar da galeria.
 FOTOS_CONSULTORIO = [
+    ("fachada.jpg", "Fachada do Um Caminho Espaço Terapêutico, com muro de tijolos e casa verde"),
+    ("consultorio-pedra.jpg", "Sala com parede de pedra, estantes, tapete azul e mesa de centro"),
+    ("consultorio-mesa.jpg", "Sala de atendimento com mesa, cadeira e poltrona junto à janela"),
+    ("consultorio-recepcao.jpg", "Duas cadeiras de madeira, planta e estantes com livros"),
     ("consultorio-sala.jpg", "Sala de atendimento com poltrona, mandala na parede azul e cortina clara"),
     ("consultorio-poltrona.jpg", "Poltrona de madeira diante de dois quadros com pássaros na parede azul"),
-    ("consultorio-pedra.jpg", "Sala com parede de pedra, estantes, tapete azul e mesa de centro"),
-    ("consultorio-recepcao.jpg", "Duas cadeiras de madeira, planta e estantes com livros"),
-    ("consultorio-mesa.jpg", "Sala de atendimento com mesa, cadeira e poltrona junto à janela"),
 ]
 
-# Nome do espaço onde fica o consultório e foto da fachada (aparece no cartão "No consultório").
+# Nome do espaço onde fica o consultório e foto da fachada para o cartão "No consultório"
+# (deixe FOTO_FACHADA = None quando a fachada já estiver na galeria).
 ESPACO = "Um Caminho Espaço Terapêutico"
-FOTO_FACHADA = ("fachada.jpg", "Fachada do Um Caminho Espaço Terapêutico, com muro de tijolos e casa verde")
+FOTO_FACHADA = None
 
 # Formação e cursos (aparecem como etiquetas). Lista vazia = bloco escondido.
 FORMACAO = [
@@ -133,7 +135,7 @@ def bloco_local():
                 f'<figure class="gal-item rv" style="--i:{k}"><button type="button" class="gal-abrir" data-idx="{k}" '
                 f'aria-label="Ampliar foto {k + 1} de {n}: {esc(legenda)}"><img src="{foto_b64(arq, 1100, 72)}" '
                 f'alt="{esc(legenda)}" loading="lazy"><span class="gal-lupa">{ICO_AMPLIAR}</span></button></figure>')
-        galeria = (f'<div class="galeria n{min(n, 5)}" data-galeria><div class="gal-trilho carrossel" data-carrossel="galeria">'
+        galeria = (f'<div class="galeria n{min(n, 6)}" data-galeria><div class="gal-trilho carrossel" data-carrossel="galeria">'
                    + "".join(itens) +
                    f'</div><div class="gal-rodape"><span class="gal-contador" aria-hidden="true">1 / {n}</span>'
                    f'<div class="pontos" role="group" data-pontos="galeria" aria-label="Escolher foto do consultório"></div></div></div>')
