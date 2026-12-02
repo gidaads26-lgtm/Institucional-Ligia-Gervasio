@@ -28,9 +28,9 @@ INSTAGRAM_URL = "https://www.instagram.com/ligia_hipnoterapia/"
 DOMINIO = ""
 
 # Endereço do consultório. Deixe RUA vazia enquanto não estiver confirmado.
-RUA    = ""        # Ex.: "Rua Exemplo, 123, sala 4"
-BAIRRO = ""        # Ex.: "Centro"
-CEP    = ""        # Ex.: "13720-000"
+RUA    = "Rua Prefeito José Soares, 265"
+BAIRRO = "Jardim Aeroporto"
+CEP    = "13720-478"
 
 # Fotos do consultório: coloque os arquivos em fonte/fotos/ e liste aqui, com uma
 # descrição curta de cada foto (aparece para leitores de tela e no visualizador).
@@ -163,7 +163,7 @@ def bloco_fachada():
 
 def bloco_endereco():
     if RUA:
-        linhas = [RUA, ", ".join(x for x in [BAIRRO, CIDADE_UF] if x)]
+        linhas = ([ESPACO] if ESPACO else []) + [RUA, ", ".join(x for x in [BAIRRO, CIDADE_UF] if x)]
         if CEP:
             linhas.append(f"CEP {CEP}")
         mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in [RUA, BAIRRO, CIDADE_UF, CEP] if x))
