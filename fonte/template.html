@@ -306,7 +306,7 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
 .js .sobre-foto.in::before{transform:translate(8px,8px)}
 .sobre-foto .quadro{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#d9dfdc}
 .sobre-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.08) translate3d(0,calc(var(--sp,0) * -3.5%),0)}
-.formacao{margin:2rem 0 0}
+.formacao{margin:2.25rem 0 0;padding-top:1.75rem;border-top:1px solid var(--linha)}
 .formacao h3{font-size:1.2rem;margin-bottom:.9rem}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .tags li{padding:.42rem .9rem;border-radius:999px;background:#fff;border:1px solid var(--linha);font-size:.88rem;line-height:1.35;color:var(--texto);transition:transform .2s var(--ease)}
@@ -351,8 +351,9 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
 .galeria.n3 .gal-item:first-child{grid-row:span 2}
 .galeria.n4 .gal-item:first-child,.galeria.n5 .gal-item:first-child{grid-column:span 2;grid-row:span 2}
 .galeria.n4 .gal-item:last-child{grid-column:span 2}
-.galeria.n6 .gal-trilho{grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(160px, 17vw, 240px)}
-.galeria.n6 .gal-item:first-child{grid-column:span 2;grid-row:span 2}
+.galeria.n6 .gal-trilho{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
+.galeria.n6 .gal-item{aspect-ratio:4 / 3}
+.galeria.n6 .gal-item:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .gal-item{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#d9dfdc}
 .gal-abrir{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit}
 .gal-abrir img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .8s var(--ease)}
@@ -385,7 +386,9 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
 .visor-prox svg{transform:rotate(180deg)}
 .visor-cont{position:absolute;left:0;right:0;bottom:1.5rem;margin:0;text-align:center;color:var(--claro);font-size:.9rem}
 .visor :focus-visible{outline-color:#fff}
-.sobre .acoes{margin-top:2rem}
+.sobre .acoes{margin-top:2rem;flex-wrap:nowrap;gap:.85rem}
+.sobre .acoes .ico-btn{flex:none;color:var(--salvia-escura);border-color:rgba(74,102,86,.45)}
+@media (hover:hover){.sobre .acoes .ico-btn:hover{background-color:rgba(74,102,86,.08)}}
 
 /* ---------- Dúvidas ---------- */
 .duvidas-grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem, 6vw, 5rem);align-items:start}
@@ -493,7 +496,7 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
   .carrossel{display:flex;gap:.85rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 8px;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .carrossel::-webkit-scrollbar{display:none}
   .carrossel > *{flex:0 0 86%;scroll-snap-align:start}
-  .gal-trilho.carrossel > .gal-item{flex-basis:88%;aspect-ratio:4 / 5;height:auto}
+  .gal-trilho.carrossel > .gal-item{flex-basis:88%;aspect-ratio:4 / 3;height:auto}
   .gal-lupa{opacity:1;transform:none}
   .gal-rodape{display:flex;align-items:center;justify-content:space-between;margin-top:.25rem}
   .gal-rodape .pontos{margin:0}
@@ -815,11 +818,10 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
       <p class="rv">Tenho 63 anos, sou casada, mãe de três filhos e avó de dois netos.</p>
       <p class="rv">Sou formada em Ciências Farmacêuticas, com especialização em manipulação e homeopatia, e trabalhei 32 anos com medicamentos manipulados. Sempre quis ajudar as pessoas a cuidar da saúde e, com o tempo, entendi que ela depende também de bons hábitos e de conflitos emocionais resolvidos, não só de remédio.</p>
       <p class="rv">Fui estudar outras formas de cuidado e, a cada desafio no atendimento, busquei uma ferramenta nova. Há 4 anos atendo com hipnose clínica, PNL, EFT e outras práticas integrativas, sempre olhando para o que a pessoa sente.</p>
-      <blockquote class="compromisso" data-acende><p>Eu não ofereço sessões, ofereço tratamento. Todo tratamento tem 50% do profissional e 50% do paciente, e eu dou 100% dos meus 50%.</p></blockquote>
       {{FORMACAO}}
       <div class="acoes rv">
         <a class="btn" data-wa="agendar" href="{{WA_AGENDAR}}" target="_blank" rel="noopener">{{ICO_WA}}Agendar minha consulta</a>
-        <a class="btn btn--linha" data-ig href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">{{ICO_IG}}Seguir no Instagram</a>
+        <a class="ico-btn" data-ig href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram de {{NOME_SITE}}">{{ICO_IG}}</a>
       </div>
     </div>
   </div>
@@ -888,6 +890,7 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
     <div class="redes">
       <a class="ico-btn" data-ig href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram de {{NOME_SITE}}">{{ICO_IG}}</a>
       <a class="ico-btn" data-wa="agendar" href="{{WA_AGENDAR}}" target="_blank" rel="noopener" aria-label="WhatsApp de {{NOME_SITE}}">{{ICO_WA}}</a>
+      <a class="ico-btn" data-maps href="{{MAPS_URL}}" target="_blank" rel="noopener" aria-label="Ver o endereço do consultório no Google Maps">{{ICO_PIN}}</a>
     </div>
     <hr class="rod-linha">
     <p class="rod-copy">© <span data-ano>2026</span> {{NOME_SITE}}. Todos os direitos reservados. <a href="#inicio">Voltar ao topo</a></p>

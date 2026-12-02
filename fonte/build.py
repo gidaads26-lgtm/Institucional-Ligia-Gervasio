@@ -161,12 +161,17 @@ def bloco_fachada():
     return f'<figure class="fachada"><img src="{foto_b64(arq, 900, 72)}" alt="{esc(legenda)}" loading="lazy"></figure>'
 
 
+def maps_url():
+    partes = [RUA, BAIRRO, CIDADE_UF, CEP] if RUA else [CIDADE_UF]
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in partes if x))
+
+
 def bloco_endereco():
     if RUA:
         linhas = ([ESPACO] if ESPACO else []) + [RUA, ", ".join(x for x in [BAIRRO, CIDADE_UF] if x)]
         if CEP:
             linhas.append(f"CEP {CEP}")
-        mapa = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(", ".join(x for x in [RUA, BAIRRO, CIDADE_UF, CEP] if x))
+        mapa = maps_url()
         return ('<address class="endereco"><p>' + "<br>".join(esc(l) for l in linhas) + "</p></address>"
                 f'<a class="btn btn--linha btn--mapa" data-maps href="{esc(mapa)}" target="_blank" rel="noopener">{ICO_PIN}Abrir no Google Maps</a>')
     onde = f"no {esc(ESPACO)}, em {esc(CIDADE_UF)}" if ESPACO else f"em {esc(CIDADE_UF)}"
@@ -289,6 +294,7 @@ def main():
         "{{ICO_WA}}": ICO_WA,
         "{{ICO_IG}}": ICO_IG,
         "{{ICO_PIN}}": ICO_PIN,
+        "{{MAPS_URL}}": esc(maps_url()),
     }
     for k, v in trocas.items():
         tpl = tpl.replace(k, v)
