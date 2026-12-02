@@ -306,7 +306,7 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
 .js .sobre-foto.in::before{transform:translate(8px,8px)}
 .sobre-foto .quadro{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#d9dfdc}
 .sobre-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.08) translate3d(0,calc(var(--sp,0) * -3.5%),0)}
-.formacao{margin:2.25rem 0 0;padding-top:1.75rem;border-top:1px solid var(--linha)}
+.formacao{margin:2rem 0 0}
 .formacao h3{font-size:1.2rem;margin-bottom:.9rem}
 .tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .tags li{padding:.42rem .9rem;border-radius:999px;background:#fff;border:1px solid var(--linha);font-size:.88rem;line-height:1.35;color:var(--texto);transition:transform .2s var(--ease)}
@@ -533,44 +533,6 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
 @media (max-width:380px){
   .btn{padding-inline:1.25rem;font-size:.95rem}
   .frases li{padding-left:2.9rem}
-}
-
-/* ---------- Celular: conteúdo centralizado ---------- */
-@media (max-width:760px){
-  main .wrap,.rodape .wrap{text-align:center}
-  .intro{margin-inline:auto}
-  .acoes{justify-content:center}
-  .frases li{padding:2.6rem 1.15rem 1.1rem;text-align:center}
-  .frases li::before,.frases li::after{left:calc(50% - 8px);top:1rem}
-  .causa::before{left:50%;margin-left:-1.5rem;transform-origin:center}
-  .cartao,.tema{text-align:center}
-  .pilar,.relato{align-items:center}
-  .pilar .marca-pilar{margin-inline:auto}
-  .tecnica{align-self:center}
-  .tema h3::after{margin-inline:auto;transform-origin:center}
-  .relato footer{justify-content:center}
-  .local-cartoes ul{list-style:none;padding:0}
-  .endereco p{margin-bottom:0}
-  .objetivos li{flex-direction:column;align-items:center;text-align:center;gap:.75rem}
-  .passos::before,.passos::after{left:50%;margin-left:-.5px}
-  .passo{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .passo .num{margin:0 0 1rem}
-  .passo > :not(.num){position:relative;z-index:1;background:var(--bg)}
-  .passo h3{padding-top:.25rem}
-  .passo p{padding-bottom:.25rem}
-  .nota{border-left:0;border-top:2px solid var(--nevoa);border-radius:0 0 8px 8px;background:#F6F7F5 !important}
-  .sobre-foto{margin-inline:auto}
-  .formacao h3{text-align:center}
-  .faq summary{text-align:center;padding-left:2.75rem}
-  .faq .resp{text-align:center;padding-inline:.5rem}
-  .faq details::before{display:none}
-  .caixa{text-align:center}
-  .gal-rodape{justify-content:center;gap:1rem}
-  .final h2,.final p{margin-inline:auto}
-  .final .acoes{justify-content:center}
-  .menu-painel{align-items:center;text-align:center}
-  .menu-painel nav{align-items:center}
-  .menu-painel .btn{align-self:center}
 }
 
 /* ---------- Movimento reduzido ---------- */
@@ -854,6 +816,7 @@ section{scroll-margin-top:calc(var(--topo) + 8px)}
       <p class="rv">Tenho 63 anos, sou casada, mãe de três filhos e avó de dois netos.</p>
       <p class="rv">Sou formada em Ciências Farmacêuticas, com especialização em manipulação e homeopatia, e trabalhei 32 anos com medicamentos manipulados. Sempre quis ajudar as pessoas a cuidar da saúde e, com o tempo, entendi que ela depende também de bons hábitos e de conflitos emocionais resolvidos, não só de remédio.</p>
       <p class="rv">Fui estudar outras formas de cuidado e, a cada desafio no atendimento, busquei uma ferramenta nova. Há 4 anos atendo com hipnose clínica, PNL, EFT e outras práticas integrativas, sempre olhando para o que a pessoa sente.</p>
+      <blockquote class="compromisso" data-acende><p>Eu não ofereço sessões, ofereço tratamento. Todo tratamento tem 50% do profissional e 50% do paciente, e eu dou 100% dos meus 50%.</p></blockquote>
       <div class="formacao rv"><h3>Formação e cursos</h3><ul class="sr"><li>Ciências Farmacêuticas</li><li>Hipnose Clínica</li><li>Hipnose Master</li><li>PNL</li><li>EFT (Tapping)</li><li>Aromaterapia</li><li>Florais de Bach</li><li>Auriculoterapia</li><li>Técnica Corazza para dor</li><li>Reprogramação Quântica Celular</li><li>Técnicas energéticas de René Mey</li><li>Cura Frequencial Evolutiva</li><li>Radiestesia</li><li>Método Equilíbrio</li><li>Nova Medicina Germânica</li></ul><div class="marquee" data-marquee aria-hidden="true"><div class="mq-linha" style="--dur:48s"><ul class="tags mq-trilho"><li>Ciências Farmacêuticas</li><li>Hipnose Clínica</li><li>Hipnose Master</li><li>PNL</li><li>EFT (Tapping)</li><li>Aromaterapia</li><li>Florais de Bach</li><li>Auriculoterapia</li><li class="dup">Ciências Farmacêuticas</li><li class="dup">Hipnose Clínica</li><li class="dup">Hipnose Master</li><li class="dup">PNL</li><li class="dup">EFT (Tapping)</li><li class="dup">Aromaterapia</li><li class="dup">Florais de Bach</li><li class="dup">Auriculoterapia</li></ul></div><div class="mq-linha mq-reversa" style="--dur:54s"><ul class="tags mq-trilho"><li>Técnica Corazza para dor</li><li>Reprogramação Quântica Celular</li><li>Técnicas energéticas de René Mey</li><li>Cura Frequencial Evolutiva</li><li>Radiestesia</li><li>Método Equilíbrio</li><li>Nova Medicina Germânica</li><li class="dup">Técnica Corazza para dor</li><li class="dup">Reprogramação Quântica Celular</li><li class="dup">Técnicas energéticas de René Mey</li><li class="dup">Cura Frequencial Evolutiva</li><li class="dup">Radiestesia</li><li class="dup">Método Equilíbrio</li><li class="dup">Nova Medicina Germânica</li></ul></div></div></div>
       <div class="acoes rv">
         <a class="btn" data-wa="agendar" href="https://wa.me/5519981810682?text=Ol%C3%A1%2C%20L%C3%ADgia%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta%20de%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Agendar minha consulta</a>
